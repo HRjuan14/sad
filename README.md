@@ -1,2 +1,2 @@
 **Practica 01**  
-- SecureCorp:Identidad y Cifrado\_  
+- SecureCorp:Identidad y Cifrado. 
