@@ -33,64 +33,47 @@ Bloque B · el teletrabajo
 
 Bloque C · IDS y WAF
 ✔ 👀 C0 · El ping desde la calle salta como alerta (sid 1000001)
-✘ C1 · La fuerza bruta de SSH salta como alerta (sid 1000002)
-    💡 alert tcp any any -> 198.51.100.254 22 (…; flags:S; threshold: type threshold, track by_src, count 10, seconds 60; sid:1000002; rev:1;)
+✔ C1 · La fuerza bruta de SSH salta como alerta (sid 1000002)
 
 Bloque C · WAF  (el 👀 de «solo mirando» lo ves con ./lab.sh bloqueos)
-✘ C2 · Una inyección SQL a la web recibe un 403 (el WAF bloquea)
-    💡 pon el WAF en la puerta (el DNAT que te damos + abrir el forward) y en waf/waf.env MODSEC_RULE_ENGINE=On, luego ./lab.sh waf
-✘ C2b · …y una visita normal sigue entrando (200), a través del WAF
-    primero tiene que funcionar C2
-✘ C2c · El WAF está de verdad en el camino (su cabecera Server)
-    primero tiene que funcionar C2
-✘ C3 · Una nota de cata con palabras raras ya no se bloquea en /catas (falso positivo)
-    primero tiene que funcionar C2
-✘ C3b · …pero un ataque en OTRO campo de /catas sigue bloqueado
-    primero tiene que funcionar C3
-✘ C3c · …y la misma nota en otra página también (la excepción es solo para /catas)
-    primero tiene que funcionar C3
-✘ C4 · respuestas.md explica qué ve Suricata y qué ve el WAF del mismo ataque
-    💡 contesta en respuestas.md la pregunta C4 (Suricata mira la red; el WAF lee la petición web)
+✔ C2 · Una inyección SQL a la web recibe un 403 (el WAF bloquea)
+✔ C2b · …y una visita normal sigue entrando (200), a través del WAF
+✔ C2c · El WAF está de verdad en el camino (su cabecera Server)
+✔ C3 · Una nota de cata con palabras raras ya no se bloquea en /catas (falso positivo)
+✔ C3b · …pero un ataque en OTRO campo de /catas sigue bloqueado
+✔ C3c · …y la misma nota en otra página también (la excepción es solo para /catas)
+✔ C4 · respuestas.md explica qué ve Suricata y qué ve el WAF del mismo ataque
 
 Bloque D · bastionado del servidor de reservas
 D1 · SSH
-✘ D1 · root no entra por SSH
-    💡 PermitRootLogin no en reservas/ssh/bastionado.conf (y ./lab.sh ssh)
-✘ D1b · Nadie entra con contraseña (solo con llave)
-    💡 PasswordAuthentication no
-✘ D1c · …y de verdad: la contraseña de root ya no sirve
-    💡 ¿has hecho ./lab.sh ssh? ¿el fichero acaba en .conf?
-✘ D1d · Como mucho 3 intentos y sin X11
-    💡 MaxAuthTries 3 · X11Forwarding no
-✘ D1e · El administrador sigue entrando con su llave (no te has dejado fuera)
-    💡 si cortas también las llaves (PubkeyAuthentication no), nadie podrá administrar el servidor
+✔ D1 · root no entra por SSH
+✔ D1b · Nadie entra con contraseña (solo con llave)
+✔ D1c · …y de verdad: la contraseña de root ya no sirve
+✔ D1d · Como mucho 3 intentos y sin X11
+✔ D1e · El administrador sigue entrando con su llave (no te has dejado fuera)
 
 D3 · Nginx
-✘ D3 · Nginx no dice su versión
-    💡 server_tokens off;
-✘ D3b · Manda X-Frame-Options, X-Content-Type-Options y CSP
-    💡 add_header … always;  (con «always» para que salgan también en los errores)
+✔ D3 · Nginx no dice su versión
+✔ D3b · Manda X-Frame-Options, X-Content-Type-Options y CSP
 
 D2 · Fail2ban
-✘ D2 · La cárcel de SSH está activa (3 fallos)
-    💡 en reservas/fail2ban/jail.local, [sshd]: enabled = true, maxretry = 3 … y ./lab.sh fail2ban
-✘ D2b · Tras los intentos fallidos, la IP de la tienda (el atacante) queda baneada
-    primero tiene que funcionar D2
-✘ D4 · respuestas.md trae la nota de Lynis (hardening index)
-    💡 ./lab.sh lynis, apunta la nota en respuestas.md y explica un aviso que quede
+✔ D2 · La cárcel de SSH está activa (3 fallos)
+✔ D2b · Tras los intentos fallidos, la IP de la tienda (el atacante) queda baneada
+✔ D4 · respuestas.md trae la nota de Lynis (hardening index)
 
 Calidad
 ✔ A · fw/nftables.conf es válido (nft -c)
-✔ A · Todas tus reglas de forward y de nat dicen para qué son (comment)
+✘ A · Hay reglas sin comment (o ninguna regla)
+    💡 al final de cada regla:  comment "A2 · oficinas -> calle"
 ✔ B · Los tres wg0.conf existen y cada uno lleva su propia llave (ninguna repetida)
 ✔ B · Las reglas de la VPN dicen para qué son (comment)
-✘ C · Alguna regla de Suricata no carga, no tiene msg o repite el sid
+✔ C · Las reglas de Suricata cargan y cada una lleva msg y un sid único
 ✔ D · sshd -t y nginx -t del servidor de reservas sin errores
 
 Bloque A: 15 de 15 pruebas  →  funciona 7.0 de 7
 Bloque B: 9 de 9 pruebas  →  funciona 7.0 de 7
-Bloque C: 0 de 8 pruebas  →  funciona 0.0 de 7
-Bloque D: 0 de 10 pruebas  →  funciona 0.0 de 7
-Calidad: A 1.0 de 1 · B 1.0 de 1 · C 0 de 1 · D 1 de 1
+Bloque C: 8 de 8 pruebas  →  funciona 7.0 de 7
+Bloque D: 10 de 10 pruebas  →  funciona 7.0 de 7
+Calidad: A 0.5 de 1 · B 1.0 de 1 · C 1 de 1 · D 1 de 1
 (el avance, 1,5, y la entrega con ./lab.sh entregar, 0,5, los pone el profesor al ver tu repositorio)
 (los 👀 no cuentan: son los ejemplos resueltos)
