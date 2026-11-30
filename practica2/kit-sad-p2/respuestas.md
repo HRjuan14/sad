@@ -64,7 +64,9 @@ En dos líneas: ¿qué se ve por la calle y qué NO se ve?
 Del **mismo ataque** (la inyección a la web): ¿qué ve el vigilante de la red (el IDS) y qué ve el portero de la web? ¿Por
 qué hacen falta los dos?
 
->
+> Suricata vigilael tráfico en la red, revisando las IPs, los puertos y los paquetes en bruto antes del DNAT.
+> El WAF lee la petición HTTP desde dentro, analizando la ruta, las cabeceras y campos como ARGS:notas, y decide bloquear o dejar pasar.
+> Se necesitan ambos por que cubren capas distintas y se complementan: Suricata vigila la red y el WAF protege la aplicación web.
 
 ## Bloque D · La nota del servidor (D0 y D4)
 
