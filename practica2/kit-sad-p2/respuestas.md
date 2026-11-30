@@ -72,8 +72,8 @@ qué hacen falta los dos?
 
 Nota del análisis **antes** de bastionar (D0):
 
->
+> Hardening index: <nota_antes>
 
 Nota **después** (D4). ¿Por qué no llega a 100? ¿Significa que el servidor sigue inseguro? Comenta un aviso que siga saliendo.
 
->
+> Hardening index: <nota_despues>. No llega a 100 porque Lynis pide ajustes genéricos que no aplican a este contenedor o romperían el servicio. No significa que sea inseguro: > los riesgos reales (SSH, Fail2ban, Nginx y puertas traseras) ya están cerrados. Queda el aviso `<aviso de tu lynis>`, que dejamos así porque aquí no aplica.
