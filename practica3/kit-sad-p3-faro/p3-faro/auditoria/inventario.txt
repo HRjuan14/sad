@@ -1,0 +1,4 @@
+# A1 · El inventario: una línea por cada puerto abierto de las máquinas de hosts.txt, con su servicio y su versión.
+# IP          puerto    servicio  versión
+10.80.1.10    22/tcp    ssh       OpenSSH 10.0p2 Debian 7+deb13u4      (👀 ejemplo resuelto)
+# ✍️ Escribe aquí debajo el resto de puertos abiertos (también los que no salen en un escaneo normal):
