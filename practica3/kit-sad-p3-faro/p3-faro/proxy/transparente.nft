@@ -1,0 +1,6 @@
+#!/usr/sbin/nft -f
+# transparente.nft · A8 · Lo que el aula manda al puerto 80 se desvía al puerto de Squid que recibe lo desviado.
+# Se carga al arrancar el proxy:  docker compose restart proxy
+# Comprobar después:              docker compose exec proxy nft list ruleset
+#
+# ✍️ A8 · La tabla, su cadena prerouting (de tipo nat) y la regla del desvío, aquí debajo:

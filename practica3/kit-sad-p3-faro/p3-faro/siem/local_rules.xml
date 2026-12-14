@@ -1,0 +1,22 @@
+<!--
+  Reglas propias del SIEM de la Autoescuela Faro (Wazuh). Las nuestras van del 100000 al 120000.
+  Comprobar:  docker compose exec siem /var/ossec/bin/wazuh-analysisd -t
+  Aplicar:    docker compose restart siem
+  Probar:     docker compose exec siem /var/ossec/bin/wazuh-logtest
+-->
+<group name="local,faro,">
+
+  <!-- 👀 Alguien intenta entrar como root por SSH (hija de la 5760: «sshd: authentication failed») -->
+  <rule id="100001" level="10">
+    <if_sid>5760</if_sid>
+    <user>^root$</user>
+    <description>Faro: intento de entrar como root por SSH</description>
+  </rule>
+
+  <!-- ✍️ A4 · La 100010, nivel 12: alguien usa una webshell (un .php de /subidas/ con «?cmd=») -->
+
+
+  <!-- ✍️ A4 · La 100011, nivel 10: alguien ENTRA por SSH desde Internet (la red 198.18.80.0/24) -->
+
+
+</group>
